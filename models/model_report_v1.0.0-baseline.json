@@ -1,0 +1,80 @@
+{
+  "model_version": "v1.0.0-baseline",
+  "architecture": "VoiceGuardCNN (4-Block Log-Mel CNN + 16-Feature Acoustic Head)",
+  "dataset_description": "Controlled Acoustic & Multi-TTS Baseline Corpus (Disjoint Speakers/Generators; Unvalidated on ASVspoof)",
+  "is_validated_production": false,
+  "evaluated_at_utc": "2026-12-16T18:29:36.748653+00:00",
+  "split_counts": {
+    "train": 100,
+    "val": 33,
+    "test": 42
+  },
+  "validation_metrics": {
+    "sample_count": 33,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": {
+      "labels": [
+        "GENUINE (0)",
+        "SYNTHETIC (1)"
+      ],
+      "matrix": [
+        [
+          16,
+          0
+        ],
+        [
+          0,
+          17
+        ]
+      ],
+      "tn": 16,
+      "fp": 0,
+      "fn": 0,
+      "tp": 17
+    },
+    "inconclusive_rate": 0.0,
+    "decided_accuracy": 1.0,
+    "calibration_temperature": 0.3145
+  },
+  "test_metrics": {
+    "sample_count": 42,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": {
+      "labels": [
+        "GENUINE (0)",
+        "SYNTHETIC (1)"
+      ],
+      "matrix": [
+        [
+          20,
+          0
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "tn": 20,
+      "fp": 0,
+      "fn": 0,
+      "tp": 22
+    },
+    "inconclusive_rate": 0.0,
+    "decided_accuracy": 1.0,
+    "calibration_temperature": 0.3145
+  },
+  "generalization_notes": [
+    "Feature normalization mean/std fit strictly on training split only.",
+    "Validation split used solely for early stopping and temperature calibration.",
+    "Test split held out with disjoint speaker fundamental ranges and unseen TTS sentences."
+  ],
+  "disclaimer": "Experimental baseline metrics reflect controlled benchmark conditions only. Validate on speaker-disjoint ASVspoof 2019/2021 LA and WaveFake before production deployment."
+}
